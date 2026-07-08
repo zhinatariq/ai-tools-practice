@@ -14,4 +14,32 @@ def create_user(user : User):
     
 
 
+class Products(BaseModel):
+    name: str
+    price: float
+    in_stock: bool
+    
+@app.post("/products")
+def create_product(product : Products):
+    return product
+
+
+class Books(BaseModel):
+    title:str
+    pages:int
+    is_available:bool
+    
+@app.post("/books")
+def create_book(book : Books):
+    return book
+
  
+class Orders(BaseModel):
+    item_name: str
+    quantity: int
+    is_paid: bool
+    
+@app.post("/orders")
+def create_order(order:Orders):
+    return order
+
